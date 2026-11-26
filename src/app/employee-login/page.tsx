@@ -1,0 +1,2 @@
+import Link from "next/link";import EmployeeLoginForm from "./employee-login-form";
+export default function EmployeeLoginPage(){return <main className="login-wrap"><section className="login-card"><Link className="wordmark" href="/">FLEXWAVE<span>®</span></Link><h1>Employee portal.</h1><p>Sign in to access your employee dashboard.</p><EmployeeLoginForm/><p className="hint" style={{marginTop:24}}><Link href="/">Back to website</Link> · <Link href="/login">Admin login</Link></p></section></main>}
