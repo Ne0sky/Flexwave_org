@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Plus, Phone, Mail, MapPin, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Plus, Phone, Mail, MapPin, Sparkles, Layers } from "lucide-react";
 import { site } from "@/lib/site";
 import { demoCategories, demoProducts } from "@/lib/demo-data";
 import { getPublicDb } from "@/lib/supabase";
@@ -39,6 +39,22 @@ const faqs = [
   ["Do you provide highest quality materials?", "We focus on quality materials and workmanship across our signage and fabrication projects."]
 ];
 const clients = ["ECONEST HOTEL", "BHAWANI GROUP", "ESSAR", "ETHNOTEL", "kinley", "SONALIKA", "MERIDIAN GROUP"];
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "FLEXwave Design & Printing",
+  description: "Kolkata's premier design, commercial printing, and custom signage fabrication agency serving corporate and retail brands across India since 1998.",
+  foundingDate: "1998",
+  telephone: "+91-9748534945",
+  email: "flexwave17@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Kolkata",
+    addressRegion: "West Bengal",
+    addressCountry: "IN"
+  },
+  areaServed: ["Kolkata", "West Bengal", "India"]
+};
 
 export default async function Home() {
   const { services: managedServices, products } = await portfolio();
@@ -53,109 +69,113 @@ export default async function Home() {
     </header>
 
     
-<section className="hero hero-creative" id="home">
-  <div className="hero-copy">
-    <p className="eyebrow">
-      <Sparkles size={16} />
-      KOLKATA'S CREATIVE PRINT & BRANDING STUDIO
-    </p>
+<section className="hero" id="home" aria-label="FLEXwave Kolkata Signage & Print Agency">
+        {/* Prismatic X geometric watermark echoing the FLEXwave logo */}
+        <div className="hero-prism-bg" aria-hidden="true">
+          <svg viewBox="0 0 400 400" fill="none">
+            <defs>
+              <linearGradient id="prism1" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#00A99D" stopOpacity="0.16" />
+                <stop offset="50%" stopColor="#F7941D" stopOpacity="0.14" />
+                <stop offset="100%" stopColor="#E61E6E" stopOpacity="0.18" />
+              </linearGradient>
+              <linearGradient id="prism2" x1="400" y1="0" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#F7941D" stopOpacity="0.18" />
+                <stop offset="50%" stopColor="#E61E6E" stopOpacity="0.15" />
+                <stop offset="100%" stopColor="#00A99D" stopOpacity="0.14" />
+              </linearGradient>
+            </defs>
+            <path d="M40 20H125L360 380H275L40 20Z" fill="url(#prism1)" />
+            <path d="M360 20H275L40 380H125L360 20Z" fill="url(#prism2)" />
+          </svg>
+        </div>
 
-    <h1>
-      WE MAKE<br />
-      BRANDS<br />
-      IMPOSSIBLE TO<br />
-      <span className="hero-highlight">IGNORE<span className="hero-period">.</span></span>
-    </h1>
+        <div className="hero-inner">
+          {/* Left Column: SEO-rich Corporate Agency Copy */}
+          <div className="hero-copy">
+            <div className="hero-badge">
+              <span className="prism-dot" />
+              <span>KOLKATA’S PREMIER BRANDING AGENCY · SINCE 1998</span>
+            </div>
 
-    <p className="hero-specialty">
-      THINK IT. DESIGN IT. PRINT IT. BUILD IT.
-    </p>
+            <h1>
+              Design, Print &amp;{" "}
+              <span className="prism-text">Signage Fabrication</span>{" "}
+              Built to Command Attention.
+            </h1>
 
-    <p className="hero-description">
-      From bold creative ideas to brilliant print and standout spaces.
-      We turn businesses into brands people notice, remember and love.
-    </p>
+            <p className="hero-lead">
+              Based in <strong>Kolkata</strong> with over 27 years of execution excellence,{" "}
+              <strong>FLEXwave</strong> partners with leading enterprises to engineer architectural
+              signage, high-impact commercial print, and turnkey retail branding across India.
+            </p>
 
-    <div className="hero-actions">
-      <a className="outline-button" href="#contact">
-        LET'S CREATE SOMETHING <ArrowUpRight size={19} />
-      </a>
-      <a className="text-link" href="#services">
-        EXPLORE OUR WORK <ArrowDown size={16} />
-      </a>
-    </div>
+            <div className="hero-actions">
+              <a className="primary-cta" href="#contact">
+                <span>Start Your Project</span>
+                <ArrowUpRight size={19} />
+              </a>
+              <a className="secondary-cta" href="#portfolio">
+                <span>Explore Work</span>
+              </a>
+            </div>
 
-    <div className="hero-proof">
-      <strong>1998<span>—</span></strong>
-      <span>27+ YEARS OF<br />MAKING IDEAS REAL</span>
-      <i></i>
-      <span>DESIGN · PRINT<br />FABRICATION · INSTALLATION</span>
-    </div>
-  </div>
+            <div className="hero-metrics" aria-label="Agency Credentials">
+              <div className="metric-item">
+                <strong>1998</strong>
+                <span>Established in Kolkata</span>
+              </div>
+              <div className="metric-divider" />
+              <div className="metric-item">
+                <strong>27+ Yrs</strong>
+                <span>Fabrication Mastery</span>
+              </div>
+              <div className="metric-divider" />
+              <div className="metric-item">
+                <strong>PAN-India</strong>
+                <span>Turnkey Rollouts</span>
+              </div>
+            </div>
+          </div>
 
-  <div className="hero-art hero-creative-art">
+          {/* Right Column: Corporate Agency Visual Showcase */}
+          <div className="hero-showcase">
+            <div className="showcase-frame">
+              <div className="collage-card collage-main">
+                <div className="card-tag">01 / ARCHITECTURAL SIGNAGE</div>
+                <span>ADD HERO SIGNAGE PHOTO</span>
+              </div>
 
-    {/* Colourful background elements */}
-    <div className="creative-orb orb-orange"></div>
-    <div className="creative-orb orb-blue"></div>
-    <div className="creative-orb orb-purple"></div>
-    <div className="creative-star">✳</div>
-    <div className="creative-plus">+</div>
+              <div className="collage-card collage-sub-top">
+                <div className="card-tag">02 / COMMERCIAL PRINT</div>
+                <span>ADD PRINT / ACP PHOTO</span>
+              </div>
 
-    {/* Large background typography */}
-    <div className="creative-back-text">
-      MAKE<br />NOISE.
-    </div>
+              <div className="collage-card collage-sub-bottom">
+                <div className="card-tag">03 / INSHOP BRANDING</div>
+                <span>ADD RETAIL DISPLAY</span>
+              </div>
 
-    {/* Main project photograph */}
-    <div className="creative-image-main">
-      <Image
-        src="/econest-hotel-sign.webp"
-        alt="ECONEST HOTEL illuminated signage project by FLEXwave"
-        fill
-        priority
-        sizes="(max-width: 800px) 85vw, 42vw"
-      />
-      <div className="creative-image-tag">
-        <span>01</span> BRANDING THAT STANDS OUT
-      </div>
-    </div>
+              <div className="agency-floating-card">
+                <div className="floating-icon">
+                  <Layers size={20} />
+                </div>
+                <div>
+                  <strong>End-to-End Production</strong>
+                  <span>Concept · Precision Print · Structural Installation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-    {/* Secondary overlapping photograph */}
-    <div className="creative-image-secondary">
-      <Image
-        src="/dada-bhai-biryani-sign.webp"
-        alt="Dada Bhai Biryani storefront branding by FLEXwave"
-        fill
-        priority
-        sizes="(max-width: 800px) 60vw, 27vw"
-      />
-      <div className="creative-image-tag">
-        <span>02</span> RETAIL IDENTITY
-      </div>
-    </div>
+        <a className="scroll-down" href="#services" aria-label="Scroll to Services">
+          <span>DISCOVER OUR CAPABILITIES</span>
+          <ArrowDown size={15} />
+        </a>
+      </section>
 
-    {/* Floating graphic elements */}
-    <div className="creative-sticker">
-      <span>GOOD</span>
-      <strong>IDEAS</strong>
-      <span>DESERVE TO BE SEEN.</span>
-    </div>
-
-    <div className="creative-year">
-      <span>CREATING SINCE</span>
-      <strong>'98</strong>
-    </div>
-
-    <div className="creative-bottom-note">
-      IDEAS INTO REALITY <ArrowUpRight size={16}/>
-    </div>
-  </div>
-
-  <a className="scroll-down" href="#services">
-    SCROLL TO EXPLORE <ArrowDown size={15}/>
-  </a>
-</section>
+      
 
 
     <section className="section services-section" id="services"><div className="section-title"><p>FROM FIRST IMPRESSION TO FINAL INSTALLATION</p><h2>DESIGN, PRINTING & BRANDING SERVICES</h2><span className="section-intro">One creative and production partner for print, signage, brand environments and custom fabrication.</span></div><div className="service-grid">{serviceCards.map((s:any,i)=><Link href={`/services/${s.slug || s.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}`} className="service-card service-card-link" key={s.id || s.title}><div className={`service-photo service-photo-${i+1}`}>{(() => { const assignedProject = products.find((project) => project.service_ids?.includes(s.id) && project.image_url); return assignedProject?.image_url ? <Image src={assignedProject.image_url} alt={assignedProject.image_alt || `${s.name || s.title} project by Flexwave`} fill sizes="(max-width: 800px) 90vw, 30vw" loading="lazy"/> : <span className="service-art-label">0{i+1} / FLEXWAVE SERVICES</span>; })()}</div><h3>{s.name || s.title}</h3><p>{s.description}</p><span className="service-cta">VIEW WORK <ArrowUpRight size={16}/></span></Link>)}</div></section>
