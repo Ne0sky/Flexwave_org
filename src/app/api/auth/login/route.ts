@@ -12,7 +12,11 @@ export async function POST(request: NextRequest) {
     const pendingCookies: Array<{name:string;value:string;options?:any}> = [];
     const supabase = createServerClient(url, key, { cookies: {
       getAll: () => request.cookies.getAll(),
-      setAll: items => pendingCookies.push(...items)
+     setAll: (items: Array<{
+  name: string;
+  value: string;
+  options?: any;
+}>) => pendingCookies.push(...items)
     }});
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
