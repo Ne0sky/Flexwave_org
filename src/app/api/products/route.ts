@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { isAdmin } from "@/lib/auth";
 import { getAdminDb } from "@/lib/supabase";
 import { slugify } from "@/lib/slug";
@@ -45,5 +46,6 @@ export async function POST(req: Request) {
     }
   }
 
+  revalidatePath("/"); revalidatePath("/services/[slug]", "page");
   return NextResponse.json(data, { status: 201 });
 }

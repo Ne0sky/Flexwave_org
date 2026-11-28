@@ -624,3 +624,263 @@
 @media(max-width:900px){.hero-real-work{grid-template-columns:1fr;gap:28px;padding-top:55px}.hero-real-work .hero-copy{max-width:760px}.hero-project-gallery{height:clamp(370px,60vw,510px);max-width:760px;width:100%;justify-self:center}.hero-real-work .hero-proof{margin-top:28px}}
 @media(max-width:700px){.hero-real-work{padding:39px 20px 72px;gap:23px}.hero-real-work .hero-copy h1{font-size:clamp(53px,13vw,78px);line-height:.9;margin:20px 0 18px}.hero-real-work .hero-specialty{font-size:18px!important}.hero-real-work .hero-copy>p:not(.eyebrow):not(.hero-specialty){font-size:14px;line-height:1.72}.hero-real-work .hero-actions{gap:16px;flex-wrap:wrap;margin-top:23px}.hero-real-work .hero-proof{margin-top:25px;gap:10px}.hero-real-work .hero-proof>strong{font-size:34px}.hero-project-gallery{height:clamp(310px,88vw,430px);margin:0 auto;max-width:560px}.hero-project-main{inset:2% 4% 17% 1%;border-width:5px}.hero-project-secondary{width:52%;height:43%;right:0;border-width:5px}.hero-project-note{left:0;bottom:7%;padding:11px 12px;font-size:8px}.hero-image-caption{padding:12px 10px 10px;gap:6px;font-size:7px;letter-spacing:.08em}.hero-image-caption b{font-size:11px}}
 @media(max-width:390px){.hero-real-work .hero-copy h1{font-size:50px}.hero-project-gallery{height:290px}.hero-image-caption{font-size:6px}.hero-real-work .hero-proof>span{font-size:6px}}
+
+/* CMS editing controls */
+.admin-edit-panel{margin-top:22px;padding:20px;border:1px solid #e8e5e1;border-radius:12px;background:#fbfaf8}
+.admin-edit-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.admin-edit-heading h3{margin:0;font-size:16px;font-weight:800;color:#222}
+.admin-row-actions{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.admin-row-actions .admin-button{min-height:34px;padding:7px 10px;font-size:11px}
+.admin-edit-panel .hint{margin-top:7px}
+
+/* Cleaner, more dimensional hero image collage */
+.hero-showcase{isolation:isolate;padding:8px 4px 12px}
+.showcase-frame{filter:drop-shadow(0 24px 34px rgba(36,30,27,.08))}
+.collage-card{border-radius:20px;padding:16px;border:1px solid rgba(255,255,255,.82);box-shadow:0 22px 55px rgba(35,31,30,.13),0 2px 8px rgba(35,31,30,.06);outline:1px solid rgba(32,30,29,.045);outline-offset:4px;transition:transform .35s ease,box-shadow .35s ease}
+.collage-card img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.collage-card:hover img{transform:scale(1.045)}
+.collage-main{border-top:0;border-radius:24px;transform:rotate(-1.4deg)}
+.collage-sub-top{border:5px solid rgba(255,255,255,.94);border-radius:20px;transform:rotate(1.6deg)}
+.collage-sub-bottom{border:5px solid rgba(255,255,255,.94);border-bottom:5px solid rgba(255,255,255,.94);border-radius:20px;transform:rotate(-1deg)}
+.card-tag{border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(22,24,27,.68);backdrop-filter:blur(12px);padding:8px 12px;font-size:9px;letter-spacing:1.15px;box-shadow:0 5px 16px #0002}
+.agency-floating-card{border-radius:14px;border-color:#eee9e3;box-shadow:0 16px 38px rgba(30,25,20,.13)}
+.floating-icon{border-radius:10px}
+.service-detail-cover{position:relative;width:min(100%,760px);height:clamp(220px,38vw,430px);margin-top:34px;overflow:hidden;border-radius:18px;background:#eeece8;box-shadow:0 18px 45px #17171712}
+.service-detail-cover img{object-fit:cover}
+@media(max-width:700px){
+ .hero-showcase{padding:0 4px 12px}
+ .showcase-frame{height:390px;max-width:560px}
+ .collage-main{width:73%;height:70%;left:1%;top:1%;border-radius:18px}
+ .collage-sub-top{width:47%;height:39%;right:0;top:14px;border-radius:16px}
+ .collage-sub-bottom{width:54%;height:39%;right:2px;bottom:82px;border-radius:16px}
+ .collage-card{padding:11px;border-width:4px}
+ .card-tag{font-size:7px;letter-spacing:.7px;padding:6px 8px;white-space:normal;max-width:100%;line-height:1.35}
+ .agency-floating-card{left:8px;right:8px;bottom:0;padding:10px 12px;gap:10px;border-radius:12px;z-index:6}
+ .agency-floating-card strong{font-size:11px}
+ .agency-floating-card span{font-size:9px;line-height:1.35}
+ .floating-icon{width:34px;height:34px}
+ .service-detail-cover{height:250px;margin-top:24px;border-radius:13px}
+}
+@media(max-width:390px){
+ .showcase-frame{height:355px}
+ .collage-sub-bottom{bottom:78px}
+ .agency-floating-card{left:4px;right:4px;padding:9px 10px}
+ .agency-floating-card span{font-size:8px}
+ .card-tag{font-size:6px;padding:5px 7px}
+}
+
+
+/* FLEXwave hero collage – refined image treatment */
+.collage-card {
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  outline: none;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow:
+    0 22px 55px rgba(35, 31, 30, 0.13),
+    0 4px 12px rgba(35, 31, 30, 0.06);
+  background: #e9e6e2;
+}
+
+.collage-main {
+  border-top: 1px solid rgba(255, 255, 255, 0.72) !important;
+  border-radius: 20px;
+}
+
+.collage-sub-top,
+.collage-sub-bottom {
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  border-radius: 17px;
+}
+
+.collage-main img,
+.collage-sub-top img,
+.collage-sub-bottom img {
+  transition: transform 0.7s cubic-bezier(.2, .7, .2, 1);
+}
+
+.collage-card:hover img {
+  transform: scale(1.045);
+}
+
+@media (max-width: 700px) {
+  .collage-card {
+    padding: 8px;
+    border-radius: 13px;
+  }
+
+  .collage-main {
+    border-radius: 15px;
+  }
+
+  .collage-sub-top,
+  .collage-sub-bottom {
+    border-radius: 13px;
+  }
+}
+
+/* Admin service ordering */
+.service-order-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 15px 17px;
+  background: #fbfaf8;
+  border: 1px solid #ebe8e5;
+  border-radius: 9px;
+}
+
+.service-order-toolbar strong {
+  font: 700 13px Manrope, sans-serif;
+}
+
+.service-order-toolbar .hint {
+  margin: 5px 0 0;
+}
+
+.service-order-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.service-manager-table tbody tr {
+  cursor: grab;
+  transition: background .2s, opacity .2s;
+}
+
+.service-manager-table tbody tr:active {
+  cursor: grabbing;
+}
+
+.service-manager-table tbody tr:hover {
+  background: #faf8f6;
+}
+
+.service-manager-table tbody tr.is-dragging {
+  opacity: .35;
+  background: #f1eeeb;
+}
+
+.service-manager-table tbody tr.order-edited td:first-child {
+  border-left: 3px solid var(--teal);
+}
+
+.service-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #88818a;
+  cursor: grab;
+  user-select: none;
+}
+
+.service-drag-handle span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #55515a;
+}
+
+@media (max-width: 650px) {
+  .service-order-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .service-order-actions {
+    width: 100%;
+  }
+
+  .service-order-actions button {
+    flex: 1;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #eeeeee 25%,
+    #f7f7f7 50%,
+    #eeeeee 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 12px;
+}
+
+.skeleton-title {
+  height: 60px;
+  max-width: 500px;
+  margin: 24px 0;
+}
+
+.skeleton-description {
+  height: 55px;
+  max-width: 650px;
+  margin-bottom: 30px;
+}
+
+.skeleton-cover {
+  height: 380px;
+  max-width: 760px;
+}
+
+.skeleton-project {
+  height: 300px;
+}
+
+@keyframes skeleton-loading {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Homepage services loading skeleton */
+
+.services-loading-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.services-loading-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  background: #eeeeee;
+  animation: services-pulse 1.4s ease-in-out infinite;
+}
+
+.services-loading-title {
+  height: 20px;
+  width: 65%;
+  margin-top: 20px;
+  border-radius: 5px;
+  background: #eeeeee;
+  animation: services-pulse 1.4s ease-in-out infinite;
+}
+
+.services-loading-description {
+  height: 12px;
+  width: 90%;
+  margin-top: 14px;
+  border-radius: 5px;
+  background: #eeeeee;
+  animation: services-pulse 1.4s ease-in-out infinite;
+}
+
+.services-loading-description.short {
+  width: 55%;
+  margin-top: 8px;
+}
+
+@keyframes services-pulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
