@@ -24,7 +24,7 @@ const clients = ["ECONEST HOTEL", "BHAWANI GROUP", "ESSAR", "ETHNOTEL", "kinley"
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  name: "FLEXwave Design & Printing",
+  name: "Flexwave Design & Printing",
   description: "Kolkata's premier design, commercial printing, and custom signage fabrication agency serving corporate and retail brands across India since 1998.",
   foundingDate: "1998",
   telephone: "+91-9748534945",
@@ -63,7 +63,7 @@ export default async function Home() {
       <Link className="mobile-contact" href="#contact">GET A QUOTE <ArrowUpRight size={16}/></Link>
     </header>
 
-    <section className="hero" id="home" aria-label="FLEXwave Kolkata Signage & Print Agency">
+    <section className="hero" id="home" aria-label="Flexwave Kolkata Signage & Print Agency">
       {/* Prismatic X geometric watermark echoing the FLEXwave logo */}
       <div className="hero-prism-bg" aria-hidden="true">
         <svg viewBox="0 0 400 400" fill="none">
@@ -101,7 +101,7 @@ export default async function Home() {
 
           <p className="hero-lead">
             Based in <strong>Kolkata</strong> with over 27 years of execution excellence,{" "}
-            <strong>FLEXwave</strong> partners with leading enterprises to engineer architectural
+            <strong>Flexwave</strong> partners with leading enterprises to engineer architectural
             signage, high-impact commercial print, and turnkey retail branding across India.
           </p>
 
