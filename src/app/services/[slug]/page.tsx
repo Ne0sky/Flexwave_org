@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -53,8 +52,6 @@ export default async function ServicePage({
         name,
         slug,
         description,
-        cover_image_url,
-        cover_image_alt,
         product_services(
           products(
             id,
@@ -136,18 +133,6 @@ export default async function ServicePage({
           {service.description ||
             `Explore Flexwave's work in ${service.name.toLowerCase()}. From concept and production to finishing and installation, we help turn ideas into standout brand experiences.`}
         </p>
-
-        {service.cover_image_url && (
-          <div className="service-detail-cover">
-            <Image
-              src={service.cover_image_url}
-              alt={service.cover_image_alt || service.name}
-              fill
-              priority
-              sizes="(max-width: 700px) 92vw, 760px"
-            />
-          </div>
-        )}
       </section>
 
       <section className="service-detail-gallery">
